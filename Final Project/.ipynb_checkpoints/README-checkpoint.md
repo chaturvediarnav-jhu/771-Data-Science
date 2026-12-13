@@ -2,6 +2,9 @@
 ## Objective:
 I am a commuting biker in New York City. Recently I got into a few crashes on my way to work and wanted to see if there was a better time of day to do my commute. I wanted to build a tool to plan out my rides with collision likeliness in mind.
 
+## Video Demo
+The app demo can be viewed [here in my GitHub repository](https://github.com/chaturvediarnav-jhu/771-Data-Science/blob/main/Final%20Project/finalproject_video.mp4).
+
 ## Methods:
 I investigated the relationship between geographic location, reported collisions, and cycling activity in the city between 2021 and 2025. I used NYC Open Data data sets on motor vehicle collisions as well as bicycle traffic measurments to find the times and days where bike crashes occured the most. This involved cleaning the data sets, locating and placing each crash with spatial analysis, sensititivty analysis, all culminating in an interactive visual that gives you a risk value given a time, day, and boroughs. After cleaning and processing the data set, and building a risk index, the risk dataset is then exported for use in an interactive streamlit application. 
 
