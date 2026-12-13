@@ -1,3 +1,5 @@
+# Streamlit App for Bike Collision Index
+# Arnav Chaturvedi
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -23,7 +25,7 @@ st.title("NYC Bicycle Collision Risk")
 st.subheader("Explore historical bicycle collision frequency and risk patterns across different days, times, and locations in NYC. Open the sidebar to adjust the controls.")
 
 # Build controls
-weekday_order = ["Monday","Tuesday","Wednesday"s,"Thursday","Friday","Saturday","Sunday"]
+weekday_order = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
 
 st.sidebar.header("Map_Controls")
 selected_day=st.sidebar.selectbox("Select day",options=weekday_order,index=0)
@@ -41,7 +43,7 @@ map_data = gdf_boroughs.copy()
 map_data["borough"] = map_data["boroname"].str.upper()
 map_data[metric] = map_data["borough"].map(selected_data.set_index("borough")[metric])
 
-fig,ax = plt.subplots(figsize=(9,7))
+fig,ax = plt.subplots(figsize=(8,5))
 # Plot risk index
 if metric == "risk_index":
     norm = TwoSlopeNorm(vmin=0,vcenter=1,vmax=df_risk["risk_index"].max())
@@ -59,7 +61,9 @@ else:
 ax.set_title(f"{metric_title}\n" f"{selected_day} {selected_hour:02d}:00")
 ax.set_axis_off()
 plt.tight_layout()
-st.pyplot(fig)
+left, center, right = st.columns([1, 3, 1])
+with center:
+    st.pyplot(fig, bbox_inches="tight", pad_inches=0.1)
 plt.close(fig)
 
 # Make comparison table 
